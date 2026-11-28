@@ -38,6 +38,7 @@ state "Módulos Administrador" as ModAdmin {
   state "VentanaAdminDuts" as AdminDuts
   state "VentanaAdminNovedades" as AdminNovedades
   state "VentanaAdminAsistencia" as AdminAsistencia
+  state "VentanaAdminSemestres" as AdminSemestres
 }
 
 [*] --> Inicio : main()
@@ -65,6 +66,7 @@ MenuEst --> Amigos
 MenuAdmin --> AdminDuts
 MenuAdmin --> AdminNovedades
 MenuAdmin --> AdminAsistencia
+MenuAdmin --> AdminSemestres
 
 Amigos --> Transferir : abre prellenada
 
@@ -86,6 +88,13 @@ note right of ModEst
   Cada módulo se abre como
   ventana nueva (DISPOSE_ON_CLOSE).
   El menú se mantiene abierto.
+end note
+
+note right of ModAdmin
+  Cada módulo admin se abre como
+  ventana nueva. VentanaAdminSemestres
+  permite actualizar el semestre
+  del estudiante.
 end note
 
 note bottom of Amigos

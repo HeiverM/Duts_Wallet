@@ -10,16 +10,16 @@ Los diagramas están en formato **PlantUML** (`.puml`). Son texto plano que se p
 
 | # | Archivo fuente | Imagen generada | Resolución | Contenido | Cuándo usarlo |
 |---|---|---|---|---|---|
-| 1 | `1_diagrama_modelo.puml` | `1_diagrama_modelo.png` | 2786×1484 | Paquete `modelo`: `Usuario`, `Estudiante`, `Administrador`, `Movimiento`, `Novedad`, `Inscripcion`, `Notificacion`, `Amistad` con todos sus atributos, métodos y relaciones. | Explicar **herencia**, **abstracción**, **polimorfismo** y **encapsulamiento**. |
-| 2 | `2_diagrama_interfaces_util.puml` | `2_diagrama_interfaces_util.png` | 2836×589 | Interfaces `Persistible`/`Exportable`, `ValidacionException` y utilidades `Validador`, `GestorTema`, `CalculadoraDuts`. | Explicar **interfaces** y la capa de utilidades. |
-| 3 | `3_diagrama_persistencia.puml` | `3_diagrama_persistencia.png` | 2092×1880 | `ArchivoTexto`, todos los `Gestor...` y sus dependencias por constructor. | Explicar la **capa de datos** y la persistencia en `.txt`. |
+| 1 | `1_diagrama_modelo.puml` | `1_diagrama_modelo.png` | 2786×1484 | Paquete `modelo`: `Usuario`, `Estudiante` (**con `semestre`**, `getNivelCarrera()`), `Administrador`, `Movimiento`, `Novedad`, `Inscripcion`, `Notificacion`, `Amistad`. | Explicar **herencia**, **abstracción**, **polimorfismo** y **encapsulamiento**. |
+| 2 | `2_diagrama_interfaces_util.puml` | `2_diagrama_interfaces_util.png` | 2836×589 | Interfaces `Persistible`/`Exportable`, `ValidacionException` y utilidades `Validador` (**con `validarSemestre()`**), `GestorTema`, `CalculadoraDuts`. | Explicar **interfaces** y la capa de utilidades. |
+| 3 | `3_diagrama_persistencia.puml` | `3_diagrama_persistencia.png` | 2092×1880 | `ArchivoTexto`, todos los `Gestor...` incluyendo `GestorUsuarios` (**con `actualizarSemestre()`**) y sus dependencias. | Explicar la **capa de datos** y la persistencia en `.txt`. |
 | 4 | `4_diagrama_vista_hubs.puml` | `4_diagrama_vista_hubs.png` | 2234×908 | `Main`, `VentanaInicio`, `PanelFondoLogin`, `BotonTema`, `VentanaRegistro`, `VentanaRecuperacion`, `VentanaSoporte`, `VentanaMenuEstudiante`, `VentanaMenuAdmin`. | Explicar el **arranque**, el **login** y la **navegación principal**. |
-| 5 | `5_diagrama_vista_modulos_estudiante.puml` | `5_diagrama_vista_modulos_estudiante.png` | 1230×1790 | Perfil, Transferir, Historial, Estadísticas, Calculadora, Dashboard, Novedades, Notificaciones, Amigos, `PanelGrafico`. | Explicar los **módulos del estudiante**. |
-| 6 | `6_diagrama_vista_modulos_admin.puml` | `6_diagrama_vista_modulos_admin.png` | 1487×508 | `VentanaAdminDuts`, `VentanaAdminNovedades`, `VentanaAdminAsistencia`. | Explicar los **módulos del administrador**. |
+| 5 | `5_diagrama_vista_modulos_estudiante.puml` | `5_diagrama_vista_modulos_estudiante.png` | 1230×1790 | Perfil, Transferir, Historial, Estadísticas, Calculadora, Dashboard, Novedades, Notificaciones, Amigos (**con columnas de Semestre y Nivel**), `PanelGrafico`. | Explicar los **módulos del estudiante**. |
+| 6 | `6_diagrama_vista_modulos_admin.puml` | `6_diagrama_vista_modulos_admin.png` | 1487×850 | `VentanaAdminDuts`, `VentanaAdminNovedades`, `VentanaAdminAsistencia`, **`VentanaAdminSemestres` (NUEVA: gestión de semestres del estudiante)**. | Explicar los **módulos del administrador** y la **gestión académica**. |
 | 7 | `7_diagrama_paquetes.puml` | `7_diagrama_paquetes.png` | 2942×1042 | Organización en paquetes y dependencias entre capas. | Explicar la **arquitectura general** y el flujo de dependencias. |
-| 8 | `8_diagrama_dependencias_gestores.puml` | `8_diagrama_dependencias_gestores.png` | 1915×1082 | Cómo `Main` crea los gestores y cómo se inyectan entre sí. | Explicar la **inyección por constructor** y el orden de creación. |
+| 8 | `8_diagrama_dependencias_gestores.puml` | `8_diagrama_dependencias_gestores.png` | 1915×1082 | Cómo `Main` crea los gestores (incluida la nueva inyección de `gestorNotificaciones` a `VentanaMenuAdmin`). | Explicar la **inyección por constructor** y el orden de creación. |
 | 9 | `9_diagrama_arquitectura_completa.puml` | `9_diagrama_arquitectura_completa.png` | 1598×1122 | Visión integral: todas las capas y relaciones en un solo diagrama (versión simplificada por capas). | Vista **de conjunto** para la sustentación. |
-| 10 | `10_diagrama_navegacion.puml` | `10_diagrama_navegacion.png` | 2561×717 | Flujo de navegación entre ventanas (estados). | Explicar cómo se **navega** entre pantallas. |
+| 10 | `10_diagrama_navegacion.puml` | `10_diagrama_navegacion.png` | 2561×850 | Flujo de navegación entre ventanas incluyendo **`VentanaAdminSemestres` desde `VentanaMenuAdmin`**. | Explicar cómo se **navega** entre pantallas. |
 
 ---
 

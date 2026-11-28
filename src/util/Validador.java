@@ -58,4 +58,11 @@ public class Validador {
             throw new ValidacionException("La fecha Desde no puede ser posterior a la fecha Hasta");
         }
     }
+
+    // Verifica que el semestre esté entre 1 y 10
+    public static void validarSemestre(int semestre) throws ValidacionException {
+        if (semestre < 1 || semestre > 10) {
+            throw new ValidacionException("El semestre debe estar entre 1 y 10");
+        }
+    }
 }

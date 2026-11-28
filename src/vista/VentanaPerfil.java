@@ -18,7 +18,7 @@ public class VentanaPerfil extends JFrame implements ActionListener {
     public VentanaPerfil(Estudiante estudiante) {
         super("DUTS Wallet - Mi perfil");
         this.estudiante = estudiante;
-        setSize(450, 400);
+        setSize(450, 450);
         setLayout(null);
         setResizable(false);
         setLocationRelativeTo(null);
@@ -32,29 +32,31 @@ public class VentanaPerfil extends JFrame implements ActionListener {
         agregarDato("Nombre:", estudiante.getNombreCompleto(), 25);
         agregarDato("Documento:", estudiante.getDocumento(), 55);
         agregarDato("Programa:", estudiante.getProgramaAcademico(), 85);
-        agregarDato("Saldo disponible:", estudiante.getSaldoDuts() + " DUTS", 115);
+        agregarDato("Semestre:", estudiante.getSemestre() + "", 115);
+        agregarDato("Nivel de carrera:", estudiante.getNivelCarrera(), 145);
+        agregarDato("Saldo disponible:", estudiante.getSaldoDuts() + " DUTS", 175);
     }
 
     // Barra de progreso con el porcentaje hacia la meta de grado
     private void crearAvanceMeta() {
         JLabel lblMeta = new JLabel("Meta de grado: " + Estudiante.META_DUTS + " DUTS");
-        lblMeta.setBounds(30, 160, 380, 25);
+        lblMeta.setBounds(30, 220, 380, 25);
         add(lblMeta);
         JProgressBar barraMeta = new JProgressBar(0, 100);
         barraMeta.setValue(estudiante.getPorcentajeMeta());
         // Muestra el porcentaje escrito dentro de la barra
         barraMeta.setStringPainted(true);
-        barraMeta.setBounds(30, 190, 380, 28);
+        barraMeta.setBounds(30, 250, 380, 28);
         add(barraMeta);
-        agregarDato("DUTS acumulados:", estudiante.getSaldoDuts() + " DUTS", 230);
-        agregarDato("DUTS faltantes:", estudiante.getDutsFaltantes() + " DUTS", 260);
+        agregarDato("DUTS acumulados:", estudiante.getSaldoDuts() + " DUTS", 290);
+        agregarDato("DUTS faltantes:", estudiante.getDutsFaltantes() + " DUTS", 320);
         String estado = "Meta en progreso";
         if (estudiante.metaCumplida()) {
             estado = "Meta cumplida";
         }
-        agregarDato("Estado:", estado, 290);
+        agregarDato("Estado:", estado, 350);
         btnCerrar = new JButton("Cerrar");
-        btnCerrar.setBounds(165, 325, 110, 28);
+        btnCerrar.setBounds(165, 385, 110, 28);
         btnCerrar.addActionListener(this);
         add(btnCerrar);
     }

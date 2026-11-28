@@ -16,16 +16,18 @@ DUTS Wallet es un prototipo funcional de escritorio desarrollado en **Java con i
 - 📉 Visualizar un dashboard interactivo de los últimos 60 días
 - 🧮 Usar la calculadora de DUTS (faltantes para la meta, simulador de transferencia y proyección)
 - 🎓 Inscribirse en novedades institucionales (eventos que otorgan DUTS)
-- 🔔 Recibir notificaciones automáticas (transferencias, inscripciones, proximidad de eventos)
-- 👥 Agregar amigos, ver su avance y hacerles transferencias rápidas
+- 🔔 Recibir notificaciones automáticas (transferencias, inscripciones, proximidad de eventos, cambio de semestre)
+- 👥 Agregar amigos, ver su avance, semestre y nivel de carrera, y hacerles transferencias rápidas
 - 📄 Exportar el historial a CSV y generar comprobantes de transferencia
 - 🛡️ Recuperar la contraseña con una pregunta de seguridad
 - 🌗 Cambiar entre modo claro y modo oscuro
+- 📚 Ver su semestre actual y nivel de carrera (Tecnología o Ingeniería) en su perfil
 
 **Para el administrador:**
 - ➕ Asignar, actualizar y eliminar DUTS de los estudiantes
 - 📝 Crear, consultar, actualizar y eliminar novedades institucionales
 - ✅ Marcar asistencia o inasistencia a eventos (con penalización del 20 % por inasistencia)
+- 🎓 Gestionar el semestre de cada estudiante (actualización notifica al estudiante automáticamente)
 
 ---
 
@@ -62,13 +64,13 @@ Duts_Wallet/
 │   ├── util/               # Validador, GestorTema, CalculadoraDuts
 │   ├── modelo/             # Usuario, Estudiante, Administrador, Movimiento,
 │   │                       # Novedad, Inscripcion, Notificacion, Amistad
-│   ├── persistencia/       # ArchivoTexto y los gestores de cada archivo (7)
-│   └── vista/              # Interfaz gráfica (Main y 21 clases de Swing):
+│   ├── persistencia/       # ArchivoTexto y los gestores de cada archivo (8)
+│   └── vista/              # Interfaz gráfica (Main y 22 clases de Swing):
 │                           #   · Acceso: inicio, registro, recuperación y soporte
 │                           #   · Estudiante: menú, perfil, transferencias, historial,
 │                           #     estadísticas, dashboard, novedades, notificaciones,
 │                           #     amigos y calculadora
-│                           #   · Administrador: menú, DUTS, novedades y asistencia
+│                           #   · Administrador: menú, DUTS, novedades, asistencia y semestres
 │                           #   · Componentes: botón de tema, fondo del login y gráfico
 ├── datos/                  # Archivos .txt (se crean al ejecutar)
 ├── reportes/               # CSV exportados
@@ -129,13 +131,13 @@ El proyecto fue diseñado con fines académicos para demostrar los 5 pilares de 
 19. Barra de progreso hacia la meta de 70.000 DUTS
 20. Dashboard con gráfico de barras (últimos 60 días en 6 bloques de 10)
 21. Penalización del 20 % por inasistencia
-22. Bandeja de notificaciones (transferencias, inscripciones, proximidad de eventos)
+22. Bandeja de notificaciones (transferencias, inscripciones, proximidad de eventos, cambio de semestre)
 23. Generador de comprobantes de transferencia
-24. Sistema de amigos con transferencia rápida
+24. Sistema de amigos con transferencia rápida y visión de semestre/nivel
 25. Recuperación de contraseña con pregunta de seguridad
 26. Módulo de soporte con instrucciones y preguntas frecuentes
 
-### Mejoras de interfaz y sesión
+### Mejoras de interfaz, sesión y gestión académica
 27. Tema claro/oscuro global (botón en los menús principales; las ventanas hijas heredan el tema)
 28. Calculadora de DUTS con módulos A (meta), B (simulador de transferencia) y C (proyección)
 29. Color institucional Pantone 5535 C en botones, títulos y barras de progreso
@@ -145,13 +147,14 @@ El proyecto fue diseñado con fines académicos para demostrar los 5 pilares de 
 33. "Cerrar sesión" devuelve a la ventana principal con los campos limpios
 34. Botón "Salir de la aplicación" con confirmación
 35. Sin pistas de acceso visibles en la interfaz
+36. **Campo Semestre:** estudiante selecciona su semestre (1-10) al registrarse; el admin puede actualizarlo. Derivación automática del nivel de carrera: Tecnología (1-6) o Ingeniería (7-10). Visible en perfil, perfil de amigos y notificación automática al cambiar.
 
 ---
 
 ## 📁 Archivos generados
 
 ### `datos/` (persistencia)
-- `usuarios.txt` — Estudiantes y administradores
+- `usuarios.txt` — Estudiantes y administradores (con semestre)
 - `movimientos.txt` — Transferencias, asignaciones, eventos y penalizaciones
 - `novedades.txt` — Eventos institucionales
 - `inscripciones.txt` — Inscripciones de estudiantes en novedades

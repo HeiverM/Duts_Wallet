@@ -26,9 +26,9 @@ public class GestorUsuarios {
         ArrayList<String> lineas = ArchivoTexto.leerLineas(RUTA);
         for (String linea : lineas) {
             String[] partes = linea.split(";", -1);
-            if (partes[0].equals("ESTUDIANTE") && partes.length == 9) {
+            if (partes[0].equals("ESTUDIANTE") && partes.length == 10) {
                 usuarios.add(new Estudiante(partes[1], partes[2], partes[3], partes[4],
-                        partes[5], partes[6], partes[7], Integer.parseInt(partes[8])));
+                        partes[5], partes[6], partes[7], Integer.parseInt(partes[8]), Integer.parseInt(partes[9])));
             } else if (partes[0].equals("ADMINISTRADOR") && partes.length == 7) {
                 usuarios.add(new Administrador(partes[1], partes[2], partes[3],
                         partes[4], partes[5], partes[6]));
@@ -148,6 +148,17 @@ public class GestorUsuarios {
         Validador.validarNoVacio(nuevaContrasena, "Nueva contraseña");
         Validador.validarSinPuntoYComa(nuevaContrasena, "Nueva contraseña");
         usuario.setContrasena(nuevaContrasena);
+        guardar();
+    }
+
+    // Actualiza el semestre de un estudiante (solo para uso del administrador)
+    public void actualizarSemestre(String documento, int nuevoSemestre) throws ValidacionException {
+        Validador.validarSemestre(nuevoSemestre);
+        Estudiante estudiante = buscarEstudiantePorDocumento(documento);
+        if (estudiante == null) {
+            throw new ValidacionException("El estudiante no existe");
+        }
+        estudiante.setSemestre(nuevoSemestre);
         guardar();
     }
 }

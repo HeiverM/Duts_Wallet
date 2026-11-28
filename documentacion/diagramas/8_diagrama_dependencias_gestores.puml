@@ -19,6 +19,7 @@ class GestorUsuarios {
     + registrar(Estudiante)
     + iniciarSesion(String, String): Usuario
     + buscarEstudiantePorDocumento(String): Estudiante
+    + actualizarSemestre(String, int): void
 }
 
 class GestorMovimientos {

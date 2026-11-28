@@ -163,7 +163,7 @@ public class VentanaInicio extends JFrame implements ActionListener {
             setVisible(false);
         } else if (usuario.getRol().equals("ADMINISTRADOR")) {
             VentanaMenuAdmin ventana = new VentanaMenuAdmin((Administrador) usuario, gestorUsuarios,
-                    gestorMovimientos, gestorNovedades, gestorInscripciones, this);
+                    gestorMovimientos, gestorNovedades, gestorInscripciones, gestorNotificaciones, this);
             GestorTema.aplicarTema(ventana);
             ventana.setVisible(true);
             setVisible(false);

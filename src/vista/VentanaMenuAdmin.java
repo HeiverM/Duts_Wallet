@@ -14,6 +14,7 @@ import modelo.Administrador;
 import persistencia.GestorInscripciones;
 import persistencia.GestorMovimientos;
 import persistencia.GestorNovedades;
+import persistencia.GestorNotificaciones;
 import persistencia.GestorUsuarios;
 import util.GestorTema;
 
@@ -25,25 +26,29 @@ public class VentanaMenuAdmin extends JFrame implements ActionListener {
     private GestorMovimientos gestorMovimientos;
     private GestorNovedades gestorNovedades;
     private GestorInscripciones gestorInscripciones;
+    private GestorNotificaciones gestorNotificaciones;
     private VentanaInicio ventanaInicio; // Ventana a la que se vuelve al cerrar sesión
 
     private JButton btnAdminDuts;
     private JButton btnAdminNovedades;
     private JButton btnAdminAsistencia;
+    private JButton btnGestionarSemestres;
     private JButton btnCalculadora;
     private JButton btnSalir;
 
     public VentanaMenuAdmin(Administrador administrador, GestorUsuarios gestorUsuarios,
                             GestorMovimientos gestorMovimientos, GestorNovedades gestorNovedades,
-                            GestorInscripciones gestorInscripciones, VentanaInicio ventanaInicio) {
+                            GestorInscripciones gestorInscripciones, GestorNotificaciones gestorNotificaciones,
+                            VentanaInicio ventanaInicio) {
         super("DUTS Wallet - Menú administrador");
         this.administrador = administrador;
         this.gestorUsuarios = gestorUsuarios;
         this.gestorMovimientos = gestorMovimientos;
         this.gestorNovedades = gestorNovedades;
         this.gestorInscripciones = gestorInscripciones;
+        this.gestorNotificaciones = gestorNotificaciones;
         this.ventanaInicio = ventanaInicio;
-        setSize(500, 320);
+        setSize(500, 380);
         setLayout(new BorderLayout());
         setLocationRelativeTo(null);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -64,7 +69,7 @@ public class VentanaMenuAdmin extends JFrame implements ActionListener {
         add(panelCabecera, BorderLayout.NORTH);
 
         // Panel central: cuadrícula de botones
-        JPanel panelBotones = new JPanel(new GridLayout(5, 1, 8, 8));
+        JPanel panelBotones = new JPanel(new GridLayout(6, 1, 8, 8));
 
         btnAdminDuts = new JButton("Administrar asignaciones de DUTS");
         btnAdminDuts.addActionListener(this);
@@ -77,6 +82,10 @@ public class VentanaMenuAdmin extends JFrame implements ActionListener {
         btnAdminAsistencia = new JButton("Marcar asistencia a eventos");
         btnAdminAsistencia.addActionListener(this);
         panelBotones.add(btnAdminAsistencia);
+
+        btnGestionarSemestres = new JButton("Gestionar semestres");
+        btnGestionarSemestres.addActionListener(this);
+        panelBotones.add(btnGestionarSemestres);
 
         btnCalculadora = new JButton("Calculadora de DUTS");
         btnCalculadora.addActionListener(this);
@@ -104,6 +113,8 @@ public class VentanaMenuAdmin extends JFrame implements ActionListener {
         } else if (e.getSource() == btnAdminAsistencia) {
             abrirConTema(new VentanaAdminAsistencia(administrador, gestorNovedades,
                     gestorInscripciones, gestorUsuarios));
+        } else if (e.getSource() == btnGestionarSemestres) {
+            abrirConTema(new VentanaAdminSemestres(administrador, gestorUsuarios, gestorNotificaciones));
         } else if (e.getSource() == btnCalculadora) {
             // Admin accede con gestor de usuarios para elegir estudiante
             abrirConTema(new VentanaCalculadora(null, gestorMovimientos, gestorNovedades, gestorUsuarios));

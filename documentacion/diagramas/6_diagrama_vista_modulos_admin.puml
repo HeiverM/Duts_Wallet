@@ -65,6 +65,25 @@ package vista {
         - cargarInscritos(): void
         + actionPerformed(e: ActionEvent): void
     }
+
+    class VentanaAdminSemestres <<JFrame, ActionListener>> {
+        - administrador: Administrador
+        - cmbEstudiantes: JComboBox<String>
+        - lblSemestreActual: JLabel
+        - cmbSemestre: JComboBox<String>
+        - gestorUsuarios: GestorUsuarios
+        - gestorNotificaciones: GestorNotificaciones
+        --
+        + VentanaAdminSemestres(admin, gu, gn)
+        - crearCampos(): void
+        - crearComboBoxEstudiantes(): JComboBox<String>
+        - crearComboBoxSemestre(): JComboBox<String>
+        - crearBotones(): void
+        - actualizarSemestreActual(): void
+        - actualizar(): void
+        - obtenerNivelCarrera(semestre: int): String
+        + actionPerformed(e: ActionEvent): void
+    }
 }
 
 ' Relaciones
@@ -73,6 +92,8 @@ VentanaAdminDuts ..> GestorUsuarios : valida estudiante
 VentanaAdminNovedades ..> GestorNovedades : CRUD novedades
 VentanaAdminAsistencia ..> GestorInscripciones : marca asistencia
 VentanaAdminAsistencia ..> GestorNovedades : lista novedades
+VentanaAdminSemestres ..> GestorUsuarios : actualiza semestre
+VentanaAdminSemestres ..> GestorNotificaciones : notifica cambio
 
 note bottom of VentanaAdminDuts
   CRUD de asignaciones de DUTS
@@ -95,6 +116,14 @@ note bottom of VentanaAdminAsistencia
   No asistió: descuenta 20% de valorDuts
            (PENALIZACION), ajustado al saldo
            disponible, estado = NO_ASISTIO
+end note
+
+note bottom of VentanaAdminSemestres
+  Gestiona el semestre (1-10) del estudiante
+  Muestra: semestre actual y nivel académico
+  Actualiza: notifica automáticamente al estudiante
+  Combo de semestres con nivel derivado:
+  "1 - Tecnología" ... "10 - Ingeniería"
 end note
 
 @enduml

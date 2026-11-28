@@ -34,6 +34,7 @@ package util {
         + {static} validarEnteroPositivo(texto: String, nombreCampo: String): int
         + {static} validarFecha(texto: String, nombreCampo: String): LocalDate
         + {static} validarRangoFechas(desde: LocalDate, hasta: LocalDate): void
+        + {static} validarSemestre(semestre: int): void
     }
     
     class GestorTema <<utility>> {

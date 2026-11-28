@@ -53,9 +53,13 @@ classDiagram
 
     class Estudiante {
         -String programaAcademico
+        -int semestre
         -int saldoDuts
         +int META_DUTS = 70000
         +getProgramaAcademico() String
+        +getSemestre() int
+        +setSemestre(int) void
+        +getNivelCarrera() String
         +getSaldoDuts() int
         +sumarDuts(int) void
         +restarDuts(int) void
@@ -195,6 +199,7 @@ classDiagram
         +validarEnteroPositivo(String, String)$ int
         +validarFecha(String, String)$ LocalDate
         +validarRangoFechas(LocalDate, LocalDate)$ void
+        +validarSemestre(int)$ void
     }
 
     class GestorTema {
@@ -253,6 +258,7 @@ classDiagram
         +buscarEstudiantePorDocumento(String) Estudiante
         +listarEstudiantes() ArrayList~Estudiante~
         +restablecerContrasena(String, String, String) void
+        +actualizarSemestre(String, int) void
         +guardar() void
     }
 
@@ -658,15 +664,36 @@ classDiagram
         +actionPerformed(ActionEvent) void
     }
 
+    class VentanaAdminSemestres {
+        -Administrador administrador
+        -JComboBox~String~ cmbEstudiantes
+        -JLabel lblSemestreActual
+        -JComboBox~String~ cmbSemestre
+        -GestorUsuarios gestorUsuarios
+        -GestorNotificaciones gestorNotificaciones
+        +VentanaAdminSemestres(admin, gu, gn)
+        -crearCampos() void
+        -crearComboBoxEstudiantes() JComboBox
+        -crearComboBoxSemestre() JComboBox
+        -crearBotones() void
+        -actualizarSemestreActual() void
+        -actualizar() void
+        -obtenerNivelCarrera(int) String
+        +actionPerformed(ActionEvent) void
+    }
+
     JFrame <|-- VentanaAdminDuts
     JFrame <|-- VentanaAdminNovedades
     JFrame <|-- VentanaAdminAsistencia
+    JFrame <|-- VentanaAdminSemestres
 
     VentanaAdminDuts --> GestorMovimientos
     VentanaAdminDuts --> GestorUsuarios
     VentanaAdminNovedades --> GestorNovedades
     VentanaAdminAsistencia --> GestorInscripciones
     VentanaAdminAsistencia --> GestorNovedades
+    VentanaAdminSemestres --> GestorUsuarios
+    VentanaAdminSemestres --> GestorNotificaciones
 ```
 
 ---
@@ -819,6 +846,7 @@ flowchart TD
         ADU[VentanaAdminDuts]:::win
         ANO[VentanaAdminNovedades]:::win
         AAS[VentanaAdminAsistencia]:::win
+        ASE[VentanaAdminSemestres]:::win
     end
 
     INI -->|Registrarse| REG
@@ -844,6 +872,7 @@ flowchart TD
     MA --> ADU
     MA --> ANO
     MA --> AAS
+    MA --> ASE
 
     AMI -->|abre prellenada| TRA
 

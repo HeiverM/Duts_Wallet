@@ -34,11 +34,15 @@ package modelo {
     
     class Estudiante {
         - programaAcademico: String
+        - semestre: int
         - saldoDuts: int
         + {static} META_DUTS: int = 70000
         --
-        + Estudiante(documento, nombreCompleto, nombreUsuario, contrasena, preguntaSeguridad, respuestaSeguridad, programaAcademico, saldoDuts)
+        + Estudiante(documento, nombreCompleto, nombreUsuario, contrasena, preguntaSeguridad, respuestaSeguridad, programaAcademico, semestre, saldoDuts)
         + getProgramaAcademico(): String
+        + getSemestre(): int
+        + setSemestre(semestre: int): void
+        + getNivelCarrera(): String
         + getSaldoDuts(): int
         + sumarDuts(valor: int): void
         + restarDuts(valor: int): void
@@ -173,6 +177,15 @@ note right of Usuario
   
   Aplica: Abstracción,
   Herencia, Polimorfismo
+end note
+
+note right of Estudiante
+  Atributos académicos:
+  - semestre: 1-10 (Tecnología 1-6, Ingeniería 7-10)
+  - getNivelCarrera(): derivación automática
+  - setSemestre(): solo admin puede usar
+  
+  Aplica: Herencia, Polimorfismo
 end note
 
 note right of Movimiento

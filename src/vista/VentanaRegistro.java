@@ -31,13 +31,14 @@ public class VentanaRegistro extends JFrame implements ActionListener {
     private JTextField txtPrograma;
     private JComboBox<String> cmbPregunta;
     private JTextField txtRespuesta;
+    private JComboBox<Integer> cmbSemestre;
     private JButton btnRegistrar;
     private JButton btnCancelar;
 
     public VentanaRegistro(GestorUsuarios gestorUsuarios) {
         super("DUTS Wallet - Registro de estudiante");
         this.gestorUsuarios = gestorUsuarios;
-        setSize(450, 390);
+        setSize(450, 430);
         setLayout(null);
         setResizable(false);
         setLocationRelativeTo(null);
@@ -58,26 +59,40 @@ public class VentanaRegistro extends JFrame implements ActionListener {
         add(txtContrasena);
         agregarEtiqueta("Programa académico:", 150);
         txtPrograma = agregarCampoTexto(150);
-        agregarEtiqueta("Pregunta de seguridad:", 190);
+        agregarEtiqueta("Semestre:", 190);
+        cmbSemestre = crearComboBoxSemestre();
+        agregarEtiqueta("Pregunta de seguridad:", 230);
         cmbPregunta = new JComboBox<String>(PREGUNTAS);
-        cmbPregunta.setBounds(190, 190, 210, 25);
+        cmbPregunta.setBounds(190, 230, 210, 25);
         add(cmbPregunta);
-        agregarEtiqueta("Respuesta:", 230);
-        txtRespuesta = agregarCampoTexto(230);
+        agregarEtiqueta("Respuesta:", 270);
+        txtRespuesta = agregarCampoTexto(270);
 
         // Recordatorio de acceso: el estudiante inicia sesión con su número de documento
         JLabel lblAviso = new JLabel("Para iniciar sesión usará su número de documento y su contraseña.");
-        lblAviso.setBounds(30, 255, 400, 20);
+        lblAviso.setBounds(30, 300, 400, 20);
         add(lblAviso);
+    }
+
+    private JComboBox<Integer> crearComboBoxSemestre() {
+        Integer[] semestres = new Integer[10];
+        for (int i = 1; i <= 10; i++) {
+            semestres[i - 1] = i;
+        }
+        JComboBox<Integer> combo = new JComboBox<Integer>(semestres);
+        combo.setBounds(190, 190, 210, 25);
+        combo.setSelectedIndex(0);
+        add(combo);
+        return combo;
     }
 
     private void crearBotones() {
         btnRegistrar = new JButton("Registrar");
-        btnRegistrar.setBounds(90, 290, 120, 30);
+        btnRegistrar.setBounds(90, 335, 120, 30);
         btnRegistrar.addActionListener(this);
         add(btnRegistrar);
         btnCancelar = new JButton("Cancelar");
-        btnCancelar.setBounds(230, 290, 120, 30);
+        btnCancelar.setBounds(230, 335, 120, 30);
         btnCancelar.addActionListener(this);
         add(btnCancelar);
     }
@@ -101,6 +116,7 @@ public class VentanaRegistro extends JFrame implements ActionListener {
         String nombre = txtNombre.getText().trim();
         String contrasena = new String(txtContrasena.getPassword());
         String programa = txtPrograma.getText().trim();
+        int semestre = (Integer) cmbSemestre.getSelectedItem();
         String respuesta = txtRespuesta.getText().trim();
         String pregunta = (String) cmbPregunta.getSelectedItem();
 
@@ -112,11 +128,12 @@ public class VentanaRegistro extends JFrame implements ActionListener {
             Validador.validarSinPuntoYComa(valores[i], nombres[i]);
         }
         validarDocumentoNumerico(documento);
+        Validador.validarSemestre(semestre);
 
         // Aquí se crea un objeto Estudiante con new; los usuarios nuevos empiezan con saldo 0.
         // El estudiante ya no escribe un alias: internamente su nombre de usuario es su documento
         Estudiante estudiante = new Estudiante(documento, nombre, documento, contrasena,
-                pregunta, respuesta, programa, 0);
+                pregunta, respuesta, programa, semestre, 0);
         gestorUsuarios.registrar(estudiante);
         GestorAuditoria.registrar(documento, "REGISTRO", "Nuevo estudiante con documento " + documento);
     }

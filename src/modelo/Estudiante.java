@@ -11,19 +11,39 @@ public class Estudiante extends Usuario {
     public static final int META_DUTS = 70000;
 
     private String programaAcademico;
+    private int semestre;
     private int saldoDuts;
 
     // El constructor envía los datos comunes a la clase padre con super(...)
     public Estudiante(String documento, String nombreCompleto, String nombreUsuario,
                       String contrasena, String preguntaSeguridad, String respuestaSeguridad,
-                      String programaAcademico, int saldoDuts) {
+                      String programaAcademico, int semestre, int saldoDuts) {
         super(documento, nombreCompleto, nombreUsuario, contrasena, preguntaSeguridad, respuestaSeguridad);
         this.programaAcademico = programaAcademico;
+        this.semestre = semestre;
         this.saldoDuts = saldoDuts;
     }
 
     public String getProgramaAcademico() {
         return programaAcademico;
+    }
+
+    public int getSemestre() {
+        return semestre;
+    }
+
+    // Solo el administrador debe llamar este setter
+    public void setSemestre(int semestre) {
+        this.semestre = semestre;
+    }
+
+    // Devuelve el nivel de carrera según el semestre actual
+    // Semestres 1-6 corresponden a Tecnología; 7-10 a Ingeniería
+    public String getNivelCarrera() {
+        if (semestre >= 1 && semestre <= 6) {
+            return "Tecnología";
+        }
+        return "Ingeniería";
     }
 
     public int getSaldoDuts() {
@@ -78,14 +98,15 @@ public class Estudiante extends Usuario {
     @Override
     public String getResumenPerfil() {
         return "Estudiante: " + getNombreCompleto() + " - " + programaAcademico
+                + " - Semestre " + semestre + " (" + getNivelCarrera() + ")"
                 + " - Saldo: " + saldoDuts + " DUTS";
     }
 
-    // Formato: ESTUDIANTE;documento;nombreCompleto;nombreUsuario;contrasena;pregunta;respuesta;programa;saldo
+    // Formato: ESTUDIANTE;documento;nombreCompleto;nombreUsuario;contrasena;pregunta;respuesta;programa;semestre;saldo
     @Override
     public String aLineaTexto() {
         return getRol() + ";" + getDocumento() + ";" + getNombreCompleto() + ";" + getNombreUsuario()
                 + ";" + getContrasena() + ";" + getPreguntaSeguridad() + ";" + getRespuestaSeguridad()
-                + ";" + programaAcademico + ";" + saldoDuts;
+                + ";" + programaAcademico + ";" + semestre + ";" + saldoDuts;
     }
 }

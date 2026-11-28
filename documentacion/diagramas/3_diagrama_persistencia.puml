@@ -30,6 +30,7 @@ package persistencia {
         + buscarEstudiantePorDocumento(documento: String): Estudiante
         + listarEstudiantes(): ArrayList<Estudiante>
         + restablecerContrasena(nombreUsuario: String, respuesta: String, nuevaContrasena: String): void
+        + actualizarSemestre(documento: String, nuevoSemestre: int): void
         - crearAdministradorPorDefecto(): void
     }
     

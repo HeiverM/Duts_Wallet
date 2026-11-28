@@ -27,7 +27,7 @@ import util.Validador;
 // Aquí se aplica herencia: la ventana es un JFrame y reutiliza todo su comportamiento
 public class VentanaAmigos extends JFrame implements ActionListener {
 
-    private static final String[] COLUMNAS = {"Nombre", "Documento", "Saldo (DUTS)", "Avance meta (%)"};
+    private static final String[] COLUMNAS = {"Nombre", "Documento", "Saldo (DUTS)", "Avance meta (%)", "Semestre", "Nivel de carrera"};
 
     private Estudiante estudiante;
     private GestorAmigos gestorAmigos;
@@ -100,7 +100,8 @@ public class VentanaAmigos extends JFrame implements ActionListener {
         for (int i = 0; i < amigos.size(); i++) {
             Estudiante amigo = amigos.get(i);
             Object[] fila = {amigo.getNombreCompleto(), amigo.getDocumento(),
-                amigo.getSaldoDuts(), amigo.getPorcentajeMeta() + "%"};
+                amigo.getSaldoDuts(), amigo.getPorcentajeMeta() + "%", 
+                amigo.getSemestre(), amigo.getNivelCarrera()};
             modeloTabla.addRow(fila);
         }
     }
