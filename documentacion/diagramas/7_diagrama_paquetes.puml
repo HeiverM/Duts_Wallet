@@ -91,6 +91,9 @@ note bottom of modelo
   - Atributos privados
   - Getters y setters
   - Herencia y polimorfismo
+  - Estudiante: semestre y nivel de
+    carrera (Tecnología 1-6 /
+    Ingeniería 7-10)
 end note
 
 note bottom of util

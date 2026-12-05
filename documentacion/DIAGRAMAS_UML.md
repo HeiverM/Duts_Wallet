@@ -1,6 +1,6 @@
 # Diagramas UML — DUTS Wallet
 
-Diagramas de clases UML que documentan la arquitectura completa del proyecto **DUTS Wallet**, elaborados a partir de `AGENTS.md` y `plan_implementacion.md`.
+Diagramas de clases UML que documentan la arquitectura completa del proyecto **DUTS Wallet**.
 
 Los diagramas están disponibles en dos formatos:
 - **PlantUML** (`.puml`) → mayor detalle, exportables a PNG/SVG con herramientas (ver carpeta `documentacion/diagramas/`)
@@ -926,5 +926,3 @@ flowchart TB
 
 - Versión **PlantUML** con más detalle: `documentacion/diagramas/*.puml`
 - Índice y guía de renderizado: `documentacion/diagramas/README.md`
-- Reglas del proyecto: `AGENTS.md`
-- Plan de implementación: `plan_implementacion.md`

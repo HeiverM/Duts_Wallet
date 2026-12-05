@@ -27,10 +27,10 @@ El proyecto tiene **44 clases en `src/`**, organizadas en **6 paquetes** con flu
 |---|---|---|
 | `interfaces` | `Persistible`, `Exportable` | Contratos que obligan a saber convertirse a línea `.txt` o fila `.csv`. |
 | `excepciones` | `ValidacionException` | Única excepción propia para errores de negocio (saldo insuficiente, duplicados, credenciales). |
-| `util` | `Validador`, `GestorTema`, `CalculadoraDuts` | Validaciones reutilizables (**incluyendo `validarSemestre()`**), tema claro/oscuro global y cálculos de la calculadora. |
-| `modelo` | `Usuario`, `Estudiante` (**con `semestre`**, `getNivelCarrera()`), `Administrador`, `Movimiento`, `Novedad`, `Inscripcion`, `Notificacion`, `Amistad` | Entidades del dominio con atributos privados, getters y setters selectivos. Estudiante gestiona su semestre académico (1-10, Tecnología 1-6 / Ingeniería 7-10). |
-| `persistencia` | `ArchivoTexto`, `GestorUsuarios` (**con `actualizarSemestre()`**), `GestorMovimientos`, `GestorNovedades`, `GestorInscripciones`, `GestorNotificaciones`, `GestorAmigos`, `GestorAuditoria` | Mantienen listas `ArrayList` en memoria y sincronizan con `datos/*.txt`. |
-| `vista` | `Main` + 22 clases de interfaz gráfica (**incluyendo `VentanaAdminSemestres`**) | Ventanas Swing (`JFrame`/`JDialog`) y componentes (`PanelFondoLogin`, `PanelGrafico`, `BotonTema`). |
+| `util` | `Validador`, `GestorTema`, `CalculadoraDuts` | Validaciones reutilizables (incluyendo `validarSemestre()`), tema claro/oscuro global y cálculos de la calculadora. |
+| `modelo` | `Usuario`, `Estudiante` (con `semestre`, `getNivelCarrera()`), `Administrador`, `Movimiento`, `Novedad`, `Inscripcion`, `Notificacion`, `Amistad` | Entidades del dominio con atributos privados, getters y setters selectivos. Estudiante gestiona su semestre académico (1-10, Tecnología 1-6 / Ingeniería 7-10). |
+| `persistencia` | `ArchivoTexto`, `GestorUsuarios` (con `actualizarSemestre()`), `GestorMovimientos`, `GestorNovedades`, `GestorInscripciones`, `GestorNotificaciones`, `GestorAmigos`, `GestorAuditoria` | Mantienen listas `ArrayList` en memoria y sincronizan con `datos/*.txt`. |
+| `vista` | `Main` + 22 clases de interfaz gráfica (incluyendo `VentanaAdminSemestres`) | Ventanas Swing (`JFrame`/`JDialog`) y componentes (`PanelFondoLogin`, `PanelGrafico`, `BotonTema`). |
 
 **Regla de oro de la arquitectura:**
 - La **vista** no contiene lógica de negocio ni escribe archivos: delega en los **gestores**, en `Validador` y en `CalculadoraDuts`.
@@ -50,7 +50,7 @@ El proyecto tiene **44 clases en `src/`**, organizadas en **6 paquetes** con flu
 ### 3.2 Herencia
 - **Dónde está:** `Estudiante extends Usuario`, `Administrador extends Usuario`, `ValidacionException extends Exception`, y cada ventana `extends JFrame` (o `JDialog`).
 - **Cómo explicarlo:**
-  > "`Estudiante` y `Administrador` heredan los 6 atributos y getters de `Usuario` llamando a `super(...)` en su constructor. `Estudiante` además agrega `programaAcademico`, `semestre` (1-10, derivado a nivel de carrera), `saldoDuts` y la constante `META_DUTS = 70000` con métodos propios como `sumarDuts`, `restarDuts`, `getNivelCarrera()` y `getPorcentajeMeta()`."
+  > "`Estudiante` y `Administrador` heredan los 6 atributos y getters de `Usuario` llamando a `super(...)` en su constructor. `Estudiante` además agrega `programaAcademico`, `semestre` (1-10, derivado a nivel de carrera), `saldoDuts` y la constante `META_DUTS = 70000` con métodos propios como `sumarDuts`, `restarDuts`, `getNivelCarrera()` y `getPorcentajeMeta`."
 
 ### 3.3 Polimorfismo
 - **Dónde está:** `Usuario` / `Estudiante` / `Administrador`, `GestorUsuarios` y `VentanaInicio`.

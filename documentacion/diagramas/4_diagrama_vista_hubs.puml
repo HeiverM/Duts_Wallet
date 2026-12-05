@@ -52,13 +52,15 @@ package vista {
         - txtNombre: JTextField
         - txtContrasena: JPasswordField
         - txtPrograma: JTextField
+        - cmbSemestre: JComboBox<Integer>
         - cmbPregunta: JComboBox<String>
         - txtRespuesta: JTextField
         - gestorUsuarios: GestorUsuarios
         --
         + VentanaRegistro(gestorUsuarios)
-        - crearComponentes(): void
-        - limpiarCampos(): void
+        - crearCampos(): void
+        - crearComboBoxSemestre(): JComboBox<Integer>
+        - crearBotones(): void
         + actionPerformed(e: ActionEvent): void
     }
 
@@ -139,10 +141,11 @@ note bottom of VentanaMenuEstudiante
 end note
 
 note bottom of VentanaMenuAdmin
-  3 botones:
+  4 módulos administrativos:
   1. Admin DUTS
   2. Admin Novedades
   3. Admin Asistencia
+  4. Gestionar Semestres
 end note
 
 @enduml

@@ -18,7 +18,7 @@ package "vista — Capa de presentación (Swing)" #F3E5F5 {
     class "VentanaInicio\n+ Registro / Recuperación / Soporte" as Login
     class "VentanaMenuEstudiante\nVentanaMenuAdmin" as Menus
     class "9 módulos del estudiante\n(Perfil, Transferir, Historial,\nEstadísticas, Calculadora, Dashboard,\nNovedades, Notificaciones, Amigos)" as ModEst
-    class "3 módulos del administrador\n(DUTS, Novedades, Asistencia)" as ModAdmin
+    class "4 módulos del administrador\n(DUTS, Novedades, Asistencia,\nSemestres)" as ModAdmin
     class "PanelGrafico\nPanelFondoLogin\nBotonTema" as Componentes
 }
 

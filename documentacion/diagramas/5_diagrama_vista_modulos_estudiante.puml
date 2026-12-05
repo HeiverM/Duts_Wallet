@@ -54,6 +54,7 @@ package vista {
             - estudiante: Estudiante
             - txtDocumentoAmigo: JTextField
             - tabla: JTable
+            - columnasTabla: Nombre, Documento, Saldo, Avance, Semestre, Nivel
             - gestorAmigos: GestorAmigos
             - gestorUsuarios: GestorUsuarios
             - gestorMovimientos: GestorMovimientos
@@ -152,7 +153,10 @@ VentanaAmigos ..> VentanaTransferir : abre prellenada
 VentanaCalculadora ..> CalculadoraDuts : usa lógica
 
 note bottom of VentanaPerfil
-  Muestra nombre, documento, programa y saldo.
+  Muestra nombre, documento, programa,
+  semestre y nivel de carrera.
+  Semestres 1-6: Tecnología.
+  Semestres 7-10: Ingeniería.
   JProgressBar (0-100) hacia 70.000 DUTS.
   DUTS acumulados, faltantes y estado.
   NO muestra nombreUsuario.

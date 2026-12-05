@@ -1,6 +1,6 @@
 # Resumen Ejecutivo — Fase 9: Campo Semestre
 
-**Fecha:** 28 de noviembre de 2026  
+**Fecha:** 5 de diciembre de 2026 (entrega final)  
 **Estado:** ✅ COMPLETO Y DOCUMENTADO  
 **Versión:** Fase 9 (última)
 
@@ -47,12 +47,9 @@
 
 | Documento | Cambio |
 |---|---|
-| `AGENTS.md` | ✅ Sección 8 (Fase 9) con 9 reqs completos |
 | `README.md` | ✅ 4 secciones actualizadas (características, estructura, funcionalidades) |
-| `plan_implementacion.md` | ✅ Nueva sección Fase 9 con tabla de tareas T68–T79 |
 | `DIAGRAMAS_UML.md` | ✅ Mermaid actualizado con `semestre` en Estudiante y métodos en gestores |
 | `documentacion/diagramas/README.md` | ✅ Índice actualizado |
-| `documentacion/GUION_SUSTENTACION.md` | ✅ 7 secciones actualizadas para incluir Semestre |
 | `documentacion/diagramas/1_diagrama_modelo.puml` | ✅ Semestre agregado |
 | `documentacion/diagramas/1_diagrama_modelo.png` | ✅ Regenerado |
 | `documentacion/diagramas/2_diagrama_interfaces_util.puml` | ✅ `validarSemestre()` agregado |
@@ -121,7 +118,6 @@ src/
   │   └── VentanaInicio.java .............. ✅ Pasa gestorNotificaciones
   
 documentacion/
-  ├── GUION_SUSTENTACION.md ................ ✅ Actualizado (Fase 9)
   ├── DIAGRAMAS_UML.md .................... ✅ Actualizado (Mermaid)
   ├── diagramas/
   │   ├── 1_diagrama_modelo.puml ........... ✅ Con semestre
@@ -138,9 +134,7 @@ documentacion/
   │   ├── 10_diagrama_navegacion.png ...... ✅ Regenerado
   │   └── README.md ....................... ✅ Índice actualizado
 
-AGENTS.md ............................ ✅ Fase 9 (§8) completa
 README.md ............................ ✅ 4 secciones actualizadas
-plan_implementacion.md .............. ✅ Fase 9 completa (T68–T79)
 ```
 
 ---
@@ -159,9 +153,7 @@ plan_implementacion.md .............. ✅ Fase 9 completa (T68–T79)
 - ✅ Código compila sin errores
 - ✅ Restricciones respetadas (sin lambdas, streams, enums, etc.)
 - ✅ Semestre funciona end-to-end (registro → perfil → admin actualiza → notificación)
-- ✅ AGENTS.md documentado
 - ✅ README.md actualizado
-- ✅ plan_implementacion.md completado
 - ✅ Diagramas PlantUML y PNG regenerados
 - ✅ Guión de sustentación actualizado
 - ✅ Compilación verificada
