@@ -639,16 +639,21 @@ classDiagram
 
     class VentanaAdminNovedades {
         -Administrador administrador
-        -JTable tabla
+        -JTable tablaNovedades
+        -DefaultTableModel modeloTabla
         -JTextField txtNombre
         -JTextField txtFecha
         -JTextField txtLugar
         -JTextField txtValorDuts
         -JTextArea txtDescripcion
         -JTextArea txtCondiciones
+        -String codigoEnEdicion
         -GestorNovedades gestorNovedades
-        +cargarTabla() void
-        +leerValorDuts() int
+        -cargarTabla() void
+        -leerValorDuts() int
+        -iniciarEdicion() void
+        -guardarActualizacion() void
+        -limpiarCampos() void
         +actionPerformed(ActionEvent) void
     }
 

@@ -32,7 +32,7 @@ package vista {
 
     class VentanaAdminNovedades <<JFrame, ActionListener>> {
         - administrador: Administrador
-        - tabla: JTable
+        - tablaNovedades: JTable
         - modeloTabla: DefaultTableModel
         - txtNombre: JTextField
         - txtFecha: JTextField
@@ -40,13 +40,18 @@ package vista {
         - txtValorDuts: JTextField
         - txtDescripcion: JTextArea
         - txtCondiciones: JTextArea
+        - codigoEnEdicion: String
         - gestorNovedades: GestorNovedades
         --
         + VentanaAdminNovedades(admin, gnv)
-        - crearComponentes(): void
+        - crearPanelFormulario(): void
         - cargarTabla(): void
         - limpiarCampos(): void
         - leerValorDuts(): int
+        - crearNovedad(): void
+        - iniciarEdicion(): void
+        - guardarActualizacion(): void
+        - eliminarNovedad(): void
         + actionPerformed(e: ActionEvent): void
     }
 
@@ -103,7 +108,10 @@ note bottom of VentanaAdminDuts
 end note
 
 note bottom of VentanaAdminNovedades
-  CRUD de novedades
+  CRUD de novedades (formulario en 2 columnas)
+  Actualizar en 2 pasos:
+  1) "Actualizar novedad" precarga los 6 campos
+  2) "Guardar cambios" guarda lo modificado
   Valida:
   - Fecha formato yyyy-MM-dd válido
   - Fecha no anterior a hoy (al crear)

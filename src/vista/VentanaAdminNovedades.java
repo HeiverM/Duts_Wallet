@@ -2,6 +2,7 @@
 package vista;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -44,6 +45,7 @@ public class VentanaAdminNovedades extends JFrame implements ActionListener {
     private JButton btnCerrar;
     private DefaultTableModel modeloTabla;
     private JTable tablaNovedades;
+    private String codigoEnEdicion;
 
     public VentanaAdminNovedades(Administrador administrador, GestorNovedades gestorNovedades) {
         super("DUTS Wallet - Administración de novedades");
@@ -63,28 +65,37 @@ public class VentanaAdminNovedades extends JFrame implements ActionListener {
     private void crearPanelFormulario() {
         JPanel panelFormulario = new JPanel();
         panelFormulario.setLayout(null);
-        panelFormulario.setBounds(0, 0, 900, 220);
+        // BorderLayout.NORTH usa el tamaño preferido para reservar espacio al formulario
+        panelFormulario.setPreferredSize(new Dimension(900, 190));
 
-        agregarCampoTexto(panelFormulario, "Nombre:", 10, txtNombre = new JTextField(25));
-        agregarCampoTexto(panelFormulario, "Fecha (yyyy-MM-dd):", 40, txtFecha = new JTextField(15));
-        agregarCampoTexto(panelFormulario, "Lugar:", 70, txtLugar = new JTextField(25));
-        agregarCampoTexto(panelFormulario, "Valor DUTS:", 100, txtValorDuts = new JTextField(8));
+        txtNombre = new JTextField(25);
+        agregarCampoTexto(panelFormulario, "Nombre:", 16, txtNombre);
+        txtFecha = new JTextField(15);
+        agregarCampoTexto(panelFormulario, "Fecha (yyyy-MM-dd):", 54, txtFecha);
+        txtLugar = new JTextField(25);
+        agregarCampoTexto(panelFormulario, "Lugar:", 92, txtLugar);
+        txtValorDuts = new JTextField(8);
+        agregarCampoTexto(panelFormulario, "Valor DUTS:", 130, txtValorDuts);
 
         JLabel lblDescripcion = new JLabel("Descripción:");
-        lblDescripcion.setBounds(10, 130, 90, 20);
+        lblDescripcion.setBounds(445, 16, 120, 20);
         panelFormulario.add(lblDescripcion);
-        txtDescripcion = new JTextArea(3, 50);
+        txtDescripcion = new JTextArea(3, 35);
         txtDescripcion.setLineWrap(true);
-        txtDescripcion.setBounds(110, 130, 530, 60);
-        panelFormulario.add(txtDescripcion);
+        txtDescripcion.setWrapStyleWord(true);
+        JScrollPane scrollDescripcion = new JScrollPane(txtDescripcion);
+        scrollDescripcion.setBounds(445, 38, 420, 55);
+        panelFormulario.add(scrollDescripcion);
 
         JLabel lblCondiciones = new JLabel("Condiciones:");
-        lblCondiciones.setBounds(660, 130, 90, 20);
+        lblCondiciones.setBounds(445, 100, 120, 20);
         panelFormulario.add(lblCondiciones);
-        txtCondiciones = new JTextArea(3, 20);
+        txtCondiciones = new JTextArea(3, 35);
         txtCondiciones.setLineWrap(true);
-        txtCondiciones.setBounds(760, 130, 110, 60);
-        panelFormulario.add(txtCondiciones);
+        txtCondiciones.setWrapStyleWord(true);
+        JScrollPane scrollCondiciones = new JScrollPane(txtCondiciones);
+        scrollCondiciones.setBounds(445, 122, 420, 55);
+        panelFormulario.add(scrollCondiciones);
 
         add(panelFormulario, BorderLayout.NORTH);
     }
@@ -92,9 +103,9 @@ public class VentanaAdminNovedades extends JFrame implements ActionListener {
     // Auxiliar para agregar campos de texto al formulario
     private void agregarCampoTexto(JPanel panel, String etiqueta, int y, JTextField campo) {
         JLabel lbl = new JLabel(etiqueta);
-        lbl.setBounds(10, y, 100, 20);
+        lbl.setBounds(15, y, 135, 24);
         panel.add(lbl);
-        campo.setBounds(110, y, 300, 20);
+        campo.setBounds(155, y, 270, 24);
         panel.add(campo);
     }
 
@@ -165,18 +176,17 @@ public class VentanaAdminNovedades extends JFrame implements ActionListener {
     // Crea una novedad con validaciones
     private void crearNovedad() throws ValidacionException {
         String nombre = txtNombre.getText().trim();
-        String descripcion = txtDescripcion.getText().trim();
-        LocalDate fecha = Validador.validarFecha(txtFecha.getText(), "Fecha");
-        String lugar = txtLugar.getText().trim();
-        int valorDuts = leerValorDuts();
-        String condiciones = txtCondiciones.getText().trim();
-
         Validador.validarNoVacio(nombre, "Nombre");
         Validador.validarSinPuntoYComa(nombre, "Nombre");
-        Validador.validarNoVacio(descripcion, "Descripción");
-        Validador.validarSinPuntoYComa(descripcion, "Descripción");
+        LocalDate fecha = Validador.validarFecha(txtFecha.getText(), "Fecha");
+        String lugar = txtLugar.getText().trim();
         Validador.validarNoVacio(lugar, "Lugar");
         Validador.validarSinPuntoYComa(lugar, "Lugar");
+        int valorDuts = leerValorDuts();
+        String descripcion = txtDescripcion.getText().trim();
+        Validador.validarNoVacio(descripcion, "Descripción");
+        Validador.validarSinPuntoYComa(descripcion, "Descripción");
+        String condiciones = txtCondiciones.getText().trim();
         Validador.validarNoVacio(condiciones, "Condiciones");
         Validador.validarSinPuntoYComa(condiciones, "Condiciones");
 
@@ -186,30 +196,42 @@ public class VentanaAdminNovedades extends JFrame implements ActionListener {
         cargarTabla();
     }
 
-    // Actualiza la novedad seleccionada
-    private void actualizarNovedad() throws ValidacionException {
+    // Carga la novedad seleccionada en el formulario para modificar solo los campos necesarios
+    private void iniciarEdicion() throws ValidacionException {
         Novedad novedad = obtenerNovedadSeleccionada();
         if (novedad == null) {
             throw new ValidacionException("Seleccione una novedad de la tabla");
         }
-        String nombre = txtNombre.getText().trim();
-        String descripcion = txtDescripcion.getText().trim();
-        LocalDate fecha = Validador.validarFecha(txtFecha.getText(), "Fecha");
-        String lugar = txtLugar.getText().trim();
-        int valorDuts = leerValorDuts();
-        String condiciones = txtCondiciones.getText().trim();
+        txtNombre.setText(novedad.getNombre());
+        txtFecha.setText(novedad.getFecha().toString());
+        txtLugar.setText(novedad.getLugar());
+        txtValorDuts.setText(String.valueOf(novedad.getValorDuts()));
+        txtDescripcion.setText(novedad.getDescripcion());
+        txtCondiciones.setText(novedad.getCondiciones());
+        codigoEnEdicion = novedad.getCodigo();
+        btnActualizar.setText("Guardar cambios");
+        txtNombre.requestFocus();
+    }
 
+    // Guarda los cambios de la novedad que se está editando
+    private void guardarActualizacion() throws ValidacionException {
+        String nombre = txtNombre.getText().trim();
         Validador.validarNoVacio(nombre, "Nombre");
         Validador.validarSinPuntoYComa(nombre, "Nombre");
-        Validador.validarNoVacio(descripcion, "Descripción");
-        Validador.validarSinPuntoYComa(descripcion, "Descripción");
+        LocalDate fecha = Validador.validarFecha(txtFecha.getText(), "Fecha");
+        String lugar = txtLugar.getText().trim();
         Validador.validarNoVacio(lugar, "Lugar");
         Validador.validarSinPuntoYComa(lugar, "Lugar");
+        int valorDuts = leerValorDuts();
+        String descripcion = txtDescripcion.getText().trim();
+        Validador.validarNoVacio(descripcion, "Descripción");
+        Validador.validarSinPuntoYComa(descripcion, "Descripción");
+        String condiciones = txtCondiciones.getText().trim();
         Validador.validarNoVacio(condiciones, "Condiciones");
         Validador.validarSinPuntoYComa(condiciones, "Condiciones");
 
-        gestorNovedades.actualizar(novedad.getCodigo(), nombre, descripcion, fecha, lugar, valorDuts, condiciones);
-        GestorAuditoria.registrar(administrador.getNombreUsuario(), "ACTUALIZAR_NOVEDAD", novedad.getCodigo());
+        gestorNovedades.actualizar(codigoEnEdicion, nombre, descripcion, fecha, lugar, valorDuts, condiciones);
+        GestorAuditoria.registrar(administrador.getNombreUsuario(), "ACTUALIZAR_NOVEDAD", codigoEnEdicion);
         limpiarCampos();
         cargarTabla();
     }
@@ -226,7 +248,7 @@ public class VentanaAdminNovedades extends JFrame implements ActionListener {
         cargarTabla();
     }
 
-    // Limpia los campos del formulario
+    // Limpia los campos del formulario y sale del modo edición si estaba activo
     private void limpiarCampos() {
         txtNombre.setText("");
         txtFecha.setText("");
@@ -234,6 +256,8 @@ public class VentanaAdminNovedades extends JFrame implements ActionListener {
         txtValorDuts.setText("");
         txtDescripcion.setText("");
         txtCondiciones.setText("");
+        codigoEnEdicion = null;
+        btnActualizar.setText("Actualizar novedad");
     }
 
     // Único método que atiende los eventos de la ventana
@@ -243,8 +267,12 @@ public class VentanaAdminNovedades extends JFrame implements ActionListener {
                 crearNovedad();
                 JOptionPane.showMessageDialog(this, "Novedad creada");
             } else if (e.getSource() == btnActualizar) {
-                actualizarNovedad();
-                JOptionPane.showMessageDialog(this, "Novedad actualizada");
+                if (codigoEnEdicion == null) {
+                    iniciarEdicion();
+                } else {
+                    guardarActualizacion();
+                    JOptionPane.showMessageDialog(this, "Novedad actualizada");
+                }
             } else if (e.getSource() == btnEliminar) {
                 eliminarNovedad();
                 JOptionPane.showMessageDialog(this, "Novedad eliminada");

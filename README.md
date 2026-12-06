@@ -25,7 +25,7 @@ DUTS Wallet es un prototipo funcional de escritorio desarrollado en **Java con i
 
 **Para el administrador:**
 - ➕ Asignar, actualizar y eliminar DUTS de los estudiantes
-- 📝 Crear, consultar, actualizar y eliminar novedades institucionales
+- 📝 Crear, consultar, actualizar (con precarga de datos en el formulario) y eliminar novedades institucionales
 - ✅ Marcar asistencia o inasistencia a eventos (con penalización del 20 % por inasistencia)
 - 🎓 Gestionar el semestre de cada estudiante (actualización notifica al estudiante automáticamente)
 
@@ -121,7 +121,7 @@ El proyecto fue diseñado con fines académicos para demostrar los 5 pilares de 
 11. Consulta de novedades institucionales
 12. Inscripción en novedades (fecha igual o posterior a hoy)
 13. Cancelación de inscripciones
-14. CRUD de novedades (administrador)
+14. CRUD de novedades (administrador), con precarga de campos al actualizar para modificar solo lo necesario
 15. Validaciones y mensajes claros
 16. Historial filtrable por tipo y fechas
 
